@@ -3,7 +3,7 @@
 The same text lives in `docs/MODEL_METADATA.md` here and in photo_processing;
 keep the two identical. The node daemon (SU-WaterCam
 `tools/segformer_preprocess.py`) reads these keys and refuses a model whose
-channels or normalization it cannot honour.
+channels or normalization it cannot honor.
 
 Stdlib only, except `stamp_onnx`/`read_onnx` which import `onnx` when called.
 """

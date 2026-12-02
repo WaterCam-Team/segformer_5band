@@ -29,7 +29,7 @@ class dataset_rgb_nofilt(CustomDataset):
     """No-NIR-filter RGB water segmentation dataset.
 
     Images are JPG files from the NIR-ON camera channel (NIR bleeds into all
-    colour channels, particularly red). Labels are single-channel PNGs:
+    color channels, particularly red). Labels are single-channel PNGs:
     0=background, 1=water.
     """
 

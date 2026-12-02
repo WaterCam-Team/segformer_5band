@@ -630,7 +630,7 @@ class Normalize(object):
 
 @PIPELINES.register_module()
 class Normalize_5band(object):
-    """Normalise a multi-band image.
+    """Normalize a multi-band image.
 
     `method` selects the scheme, and it MUST match what the checkpoint being
     used was trained with. Feeding a model a distribution it never saw raises
@@ -640,13 +640,13 @@ class Normalize_5band(object):
     ``minmax``   per-band, per-image min-max over **every** band. This is what
                  ``work_dirs/...65k_huantao/iter_100.pth`` was trained with, so
                  it is the default until a checkpoint trained otherwise exists.
-                 It normalises each image independently, which discards the
+                 It normalizes each image independently, which discards the
                  absolute radiometry that makes NIR informative -- water's low
                  NIR reflectance is an absolute signature. See PERFORMANCE.md.
     ``meanstd``  ``(img - mean) / std`` with one entry per band. Preserves
                  absolute values. Requires len(mean) == len(std) == n_bands and
                  raises otherwise: a 3-entry ImageNet mean applied to a 5-band
-                 image previously normalised only RGB and left thermal and NIR
+                 image previously normalized only RGB and left thermal and NIR
                  at raw 0-255, a ~100x inter-channel scale mismatch, silently.
 
     Args:
@@ -677,7 +677,7 @@ class Normalize_5band(object):
                 raise ValueError(
                     f"Normalize_5band(method='meanstd') needs one mean and std per "
                     f"band, got {len(self.mean)} mean / {len(self.std)} std for "
-                    f"{n_bands} bands. Normalising only the first few bands leaves "
+                    f"{n_bands} bands. Normalizing only the first few bands leaves "
                     f"the rest at raw 0-255 and is never what you want.")
             for i in range(n_bands):
                 img[:, :, i] = (img[:, :, i] - self.mean[i]) / (self.std[i] + 1e-7)

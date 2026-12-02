@@ -39,8 +39,8 @@ segformer_5band/
 │   ├── segformer.b2.512x512.flood_lwir_2cls.65k.py
 │   └── segformer.b2.512x512.flood_5band_2cls.65k.py
 └── tools/
-    ├── split_dataset.py      # Step 3 — organise scenes into dataset
-    ├── compute_band_stats.py # Step 4 — compute normalisation values
+    ├── split_dataset.py      # Step 3 — organize scenes into dataset
+    ├── compute_band_stats.py # Step 4 — compute normalization values
     ├── train.py              # Step 6 — train (existing)
     └── compare_modalities.py # Step 7 — evaluation comparison table
 ```
@@ -58,7 +58,7 @@ python ../coreg/water_autolabel.py /path/to/scenes --preview
 Reads `color_preserved_5_band.tiff` from each scene directory. Thresholds
 band 5 (NIR — water absorbs NIR, producing low values) to produce
 `water_mask_auto.png`. The `--preview` flag writes a side-by-side
-false-colour overlay JPEG for rapid visual QA.
+false-color overlay JPEG for rapid visual QA.
 
 Default threshold `--threshold 0.25` (relative, 0–1). Tune if too many
 false positives (raise) or false negatives (lower).
@@ -72,7 +72,7 @@ the same directory.
 
 Label format: single-channel PNG, 0 = background, 1 = water.
 
-### Step 3 — Organise into dataset
+### Step 3 — Organize into dataset
 
 ```bash
 python tools/split_dataset.py /path/to/scenes data/modality_comparison \
@@ -91,7 +91,7 @@ data/modality_comparison/
   fiveband/...
 ```
 
-### Step 4 — Compute normalisation statistics
+### Step 4 — Compute normalization statistics
 
 Run once per modality against the training split:
 
@@ -164,7 +164,7 @@ All four B2 configs share the same design choices for a fair comparison:
 | Setting | Value | Reason |
 |---------|-------|--------|
 | Backbone | SegFormer-B2 | Balance of accuracy and inference speed |
-| Loss | CE (w=0.5, class_weight=[0.3,0.7]) + Lovász (w=0.5) | Handles class imbalance; Lovász directly optimises IoU |
+| Loss | CE (w=0.5, class_weight=[0.3,0.7]) + Lovász (w=0.5) | Handles class imbalance; Lovász directly optimizes IoU |
 | max_iters | 65 000 | Full training schedule per filename |
 | TTA | scales [0.75, 1.0, 1.25] + flip | Free accuracy at evaluation |
 | Augmentation | RandomFlip + PhotoMetricDistortion | Generalization across lighting/sensor variation |

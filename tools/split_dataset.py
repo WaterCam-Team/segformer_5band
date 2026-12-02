@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Organise co-registered scene directories into the modality comparison dataset.
+"""Organize co-registered scene directories into the modality comparison dataset.
 
 Expects each scene directory to contain:
     *-NIR-OFF.jpg               -> standard RGB
@@ -114,7 +114,7 @@ def main():
     if not scenes:
         log.error('No complete scenes found (need water_mask.png + all modality files)')
         return
-    log.info(f'Found {len(scenes)} labelled scenes')
+    log.info(f'Found {len(scenes)} labeled scenes')
 
     random.seed(args.seed)
     random.shuffle(scenes)

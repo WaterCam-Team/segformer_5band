@@ -23,11 +23,11 @@ thermal there and NIR here. Check which convention a document is using before ac
 
 ---
 
-## 1. Normalisation is the decision that blocks everything else
+## 1. Normalization is the decision that blocks everything else
 
 `Normalize_5band` had shipped in two incompatible forms: per-image min-max on the node, and mean/std
 over `range(len(self.mean))` here — which, with three ImageNet means against a five-band model,
-normalised R, G and B and left thermal and NIR at raw 0-255. Neither announced itself.
+normalized R, G and B and left thermal and NIR at raw 0-255. Neither announced itself.
 
 It is now a declared config value (`method='minmax'` or `'meanstd'`), and `meanstd` raises if the
 statistics count does not match the band count.
@@ -35,7 +35,7 @@ statistics count does not match the band count.
 **`iter_100.pth` was trained under min-max, so `minmax` is the default and the node is unchanged.**
 
 **For the next checkpoint, train under `meanstd` with real per-band statistics.** Per-image min-max
-normalises each frame independently, which erases the absolute radiometry that makes NIR worth
+normalizes each frame independently, which erases the absolute radiometry that makes NIR worth
 carrying: water's low NIR reflectance is an *absolute* signature. It is also hostage to one specular
 or dead pixel setting a band's range. This is `PERFORMANCE.md`'s original complaint and it still
 stands.
@@ -47,7 +47,7 @@ Compute the statistics over the *training split only* and freeze them into the c
 `photo_processing/training/stats.py` does this in one streaming pass with exact 256-bin histograms.
 Put the resulting five means and five stds into the config and set `method='meanstd'`.
 
-Do not change normalisation without retraining. Feeding a model a distribution it never saw produces
+Do not change normalization without retraining. Feeding a model a distribution it never saw produces
 no error, only a wrong mask — measured elsewhere in this project at 99.68% of a frame called water
 against 52.4% correct.
 
@@ -118,22 +118,22 @@ mismatch and skips that tensor:
     torch.Size([32, 3, 7, 7]) from checkpoint, the shape in current model is
     torch.Size([32, 5, 7, 7])
 
-The build succeeds and the stem is correctly `(32, 5, 7, 7)`. But **it is randomly initialised**,
+The build succeeds and the stem is correctly `(32, 5, 7, 7)`. But **it is randomly initialized**,
 because the only tensor that could have seeded it was the one skipped. Everything downstream of the
 stem is warm-started; the first convolution is not.
 
 `photo_processing/training/models/segformer.py` does this properly: it rebuilds the stem and
 warm-starts it from the RGB filters (`base.SegModel.adapt_stem`). **This training path has no
 equivalent.** At 100 iterations it hardly matters, but for a real training run a randomly
-initialised first layer against warm-started everything else is worth fixing — seed the RGB
+initialized first layer against warm-started everything else is worth fixing — seed the RGB
 channels from the pretrained filters and the thermal and NIR channels from their mean.
 
 ## 5. What the training data situation actually is
 
 - **Masks are binary, 2-class**, painted on the 1296x972 grid. Three class decisions are still open
   in `annotator/LABELING_GUIDE.md`: ice and snow, wet pavement, thin sheet flow. **Settle these before
-  mass labelling.** At this data scale, label inconsistency costs more than any architecture choice,
-  and relabelling is the most expensive mistake available.
+  mass labeling.** At this data scale, label inconsistency costs more than any architecture choice,
+  and relabeling is the most expensive mistake available.
 - **Split by capture session, not randomly.** `photo_processing/training/cv.py` does leave-one-session-out
   and documents why: the rig's repeated captures put near-duplicate frames on both sides of a random
   split, so a random split leaks and inflates scores.
@@ -153,7 +153,7 @@ channels from the pretrained filters and the thermal and NIR channels from their
 5. Set `method='meanstd'`. Train.
 6. Re-measure padding sensitivity against the new checkpoint; adopt /32 sizing if it still matters.
 7. Re-seed the registration transform from a high-contrast field scene.
-8. Re-export ONNX through the metadata-aware exporter so the graph declares its normalisation, and
+8. Re-export ONNX through the metadata-aware exporter so the graph declares its normalization, and
    re-run the node benchmarks.
 9. Regenerate the batch masks. Every `color_preserved_5_band_segmentation.png` written before
    2026-09-26 is a matplotlib *rendering* of a mask rather than a mask — RGBA, at whatever size

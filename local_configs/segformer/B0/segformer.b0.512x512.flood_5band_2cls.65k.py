@@ -33,7 +33,7 @@ model = dict(
 # dataset settings
 dataset_type = 'dataset_5band'
 data_root = '/data1/huantao/workspace/project/flood_seg/dataset/my_5band_data/'
-# Normalisation is declared, not inferred: it must match what the checkpoint
+# Normalization is declared, not inferred: it must match what the checkpoint
 # was trained with, and a mismatch produces a wrong mask with no error.
 # 'minmax' is what work_dirs/...65k_huantao/iter_100.pth was trained with.
 # The mean/std below are unused while method='minmax'; they are ImageNet RGB
