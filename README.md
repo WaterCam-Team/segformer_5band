@@ -12,9 +12,9 @@ data loading, training configs, and an ONNX export for the nodes.
 - Classes: 2, `background` (0) and `water` (1).
 - Input: 5 bands, in this order: red, green, blue, thermal (FLIR Lepton, LWIR),
   NIR difference. The backbone is built with `in_chans=5`.
-- Normalisation is a declared config value (`minmax` or `meanstd`); see
+- Normalization is a declared config value (`minmax` or `meanstd`); see
   `NEXT_CHECKPOINT.md` section 1.
-- Every exported `.onnx` carries its bands, classes and normalisation as
+- Every exported `.onnx` carries its bands, classes and normalization as
   metadata; see `docs/MODEL_METADATA.md`.
 
 ## Main files
@@ -92,7 +92,7 @@ needs only `onnxruntime`. See `docs/ONNX_DEPLOYMENT.md`.
 |---|---|
 | `docs/ONNX_DEPLOYMENT.md` | ONNX export, accuracy of the conversion, padding caveat, the committed model |
 | `docs/MODEL_METADATA.md` | the metadata schema every exported model carries (shared with photo-masks) |
-| `NEXT_CHECKPOINT.md` | what the next checkpoint must fix: normalisation, padding, band order, 5-band versus 3-band |
+| `NEXT_CHECKPOINT.md` | what the next checkpoint must fix: normalization, padding, band order, 5-band versus 3-band |
 | `PERFORMANCE.md` | audit of the config and pipeline, with a status per issue |
 | `MODALITY_COMPARISON.md` | the RGB, RGB-without-filter, LWIR and 5-band comparison with B2 models |
 

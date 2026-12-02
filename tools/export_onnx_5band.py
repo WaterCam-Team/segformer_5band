@@ -67,7 +67,7 @@ def metadata_from_config(cfg, *, model_name, model_version, bands, classes,
     """Schema-1 metadata_props for this config: normalization and resize as trained.
 
     Normalize_5band is applied by the node daemon, never embedded in this graph,
-    so the graph takes already-normalised input.
+    so the graph takes already-normalized input.
     """
     norm = find_transform(cfg, 'Normalize_5band') or {}
     method = norm.get('method', 'minmax')

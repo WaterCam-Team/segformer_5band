@@ -24,8 +24,8 @@ Checks
        RuntimeError: weight of size [32, 3, 7, 7], expected input[1, 5, ...]
        to have 3 channels, but got 5 channels instead
 
-4. Normalisation is declared, and `meanstd` has one statistic per band. A
-   three-entry ImageNet mean against a five-band model normalises RGB and
+4. Normalization is declared, and `meanstd` has one statistic per band. A
+   three-entry ImageNet mean against a five-band model normalizes RGB and
    leaves thermal and NIR at raw 0-255, silently.
 
 5. Every transform a config names is registered. A class can exist and still

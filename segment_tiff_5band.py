@@ -297,7 +297,7 @@ class SingleFileInference5Band:
                 vis = mask
             _Image.fromarray(vis).save(output_path)
 
-            # The colourised view is still useful for eyeballing a scene, so it
+            # The colorized view is still useful for eyeballing a scene, so it
             # is kept — beside the mask, not instead of it.
             preview_path = output_path[:-len('.png')] + '_preview.png'
             plt.figure(figsize=(10, 8))

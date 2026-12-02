@@ -36,7 +36,7 @@ data_root = 'data/modality_comparison/'
 
 # REPLACE with values from: python tools/compute_band_stats.py --modality fiveband
 # Band order: R, G, B, Thermal, NIR
-# Declared normalisation. mean=0/std=1 over all five bands is an identity
+# Declared normalization. mean=0/std=1 over all five bands is an identity
 # transform, i.e. raw 0-255 preserved, which is what these comparison configs
 # have always done. Lengths must equal the band count or Normalize_5band raises.
 img_norm_cfg = dict(

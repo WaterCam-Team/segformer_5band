@@ -1,6 +1,6 @@
 """Model-level check: synthetic 5-band TIFF -> ONNX export -> onnxruntime.
 
-A tiny randomly-initialised network stands in for SegFormer so this runs in
+A tiny randomly-initialized network stands in for SegFormer so this runs in
 seconds and needs no checkpoint; what it pins is the path around the model:
 dynamic H/W, output shape, and that the schema-1 metadata survives the export
 (`metadata_props` read back by onnxruntime, `model.json` sidecar with the sha).

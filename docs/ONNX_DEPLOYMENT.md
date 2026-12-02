@@ -4,7 +4,7 @@ The deployment target is a Raspberry Pi 4B (Cortex-A72, 4 cores, 3.7 GiB).
 The measurements below were made against the `5band` conda environment pinned
 in `5band_environment.yml`: Python 3.9, torch 1.7.1, mmcv-full 1.3.0 (aarch64
 wheels). That torch was built in 2020, before most of PyTorch's ARM
-optimisation work, and it is the single largest cost in inference. (Status
+optimization work, and it is the single largest cost in inference. (Status
 2026-11-14: nodes run the exported `.onnx` through ONNX Runtime, which needs
 neither torch nor mmcv. The pinned environment is only needed to re-export on a
 node or to reproduce the torch timings. The repo's CI runs the exporter tests
@@ -31,7 +31,7 @@ resize interpolation, name and version) into the `.onnx` and writes a
 `model.json` next to it with the file's sha256; see
 [MODEL_METADATA.md](MODEL_METADATA.md). Pass `--model-name` / `--model-version`
 to label a release. The node daemon reads this and refuses a model whose
-channels or normalization it cannot honour.
+channels or normalization it cannot honor.
 
 `onnxruntime` is the only new dependency; torch is still needed to export, but
 not to run.
@@ -97,7 +97,7 @@ entirely instead of being bounded.
 
 ## Limits
 
-- **No accuracy has been measured, at all.** There is no labelled 5-band
+- **No accuracy has been measured, at all.** There is no labeled 5-band
   dataset on the Pi or the laptop. Everything above is about whether the
   deployment path preserves the model's output, never whether that output is
   correct.

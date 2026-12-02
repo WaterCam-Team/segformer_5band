@@ -2,7 +2,7 @@
 
 This transform decides checkpoint compatibility: a model fed a distribution it
 never saw in training raises no error, it just returns a quietly wrong mask. So
-the behaviour of each method, and the metadata the transform publishes, are
+the behavior of each method, and the metadata the transform publishes, are
 pinned here.
 
 Needs the real mmcv/mmseg stack, so it skips where that is not installed (CI
@@ -40,7 +40,7 @@ def test_minmax_scales_every_band_into_unit_range():
 
 
 def test_minmax_is_per_image_not_global():
-    """Two scenes with different ranges both normalise to [0,1] -- which is the
+    """Two scenes with different ranges both normalize to [0,1] -- which is the
     property that destroys absolute radiometry, and the reason meanstd exists."""
     dim = scene()
     dim["img"] = (dim["img"] // 4).astype(np.uint8)
@@ -58,7 +58,7 @@ def test_meanstd_applies_per_band_statistics():
 
 
 def test_meanstd_rejects_a_statistics_count_that_does_not_match_the_bands():
-    """Three ImageNet means against five bands used to normalise RGB and leave
+    """Three ImageNet means against five bands used to normalize RGB and leave
     thermal and NIR at raw 0-255, silently. It must raise instead."""
     t = Normalize_5band(mean=[1.0, 2.0, 3.0], std=[1.0, 2.0, 3.0], method="meanstd")
     with pytest.raises(ValueError, match="one mean and std per band"):

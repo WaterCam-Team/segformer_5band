@@ -176,7 +176,7 @@ def run(scene_dir, n_points, output_path):
     cv2.imwrite(mask_path, (best * 255).astype(np.uint8))
     print(f'Binary mask -> {mask_path}')
 
-    # Save overlay visualisation
+    # Save overlay visualization
     overlay = rgb.copy()
     overlay[best] = (overlay[best] * 0.5 + np.array([0, 102, 204]) * 0.5).astype(np.uint8)
     fig, axes = plt.subplots(1, 3, figsize=(18, 6))
@@ -196,7 +196,7 @@ def run(scene_dir, n_points, output_path):
     vis_path = str(Path(mask_path).with_suffix('')) + '_viz.jpg'
     plt.savefig(vis_path, dpi=120, bbox_inches='tight')
     plt.close()
-    print(f'Visualisation -> {vis_path}')
+    print(f'Visualization -> {vis_path}')
 
     water_pct = 100 * best.mean()
     print(f'Water coverage: {water_pct:.1f}%')
